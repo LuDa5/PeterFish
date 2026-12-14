@@ -1,0 +1,28 @@
+{
+  "shopTitle": "Інтернет-магазин «{{name}}»",
+  "shopDescription": "Снасті. Запчастини. Ремонт",
+  "buy": "Купити",
+  "addedToCart": "Додано до кошика",
+  "cartEmpty": "Кошик порожній",
+  "itemsCount_one": "{{count}} товар у кошику",
+  "itemsCount_few": "{{count}} товари в кошику",
+  "itemsCount_many": "{{count}} товарів у кошику",
+  "priceLabel": "Ціна: {{price}} грн",
+  "catalogTitle": "Каталог товарів",
+  "phonesTitle": "Телефони",
+  "socialsTitle": "Соціальні мережі",
+  "products": {
+    "rod": {
+      "title": "Спінінг Shimano Catana 2.40 м",
+      "description": "Легке вудилище для джигу та блешень."
+    },
+    "reel": {
+      "title": "Котушка Daiwa Ninja LT 3000",
+      "description": "Плавний хід і надійний фрикціон."
+    },
+    "spares": {
+      "title": "Ремкомплект фрикціону та шпуля",
+      "description": "Оригінальні запчастини для обслуговування котушок."
+    }
+  }
+}

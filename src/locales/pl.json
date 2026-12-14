@@ -1,0 +1,28 @@
+{
+  "shopTitle": "Sklep internetowy „{{name}}”",
+  "shopDescription": "Sprzęt wędkarski. Części zamienne. Serwis",
+  "buy": "Kup",
+  "addedToCart": "Dodano do koszyka",
+  "cartEmpty": "Koszyk jest pusty",
+  "itemsCount_one": "{{count}} produkt w koszyku",
+  "itemsCount_few": "{{count}} produkty w koszyku",
+  "itemsCount_many": "{{count}} produktów w koszyku",
+  "priceLabel": "Cena: {{price}} zł",
+  "catalogTitle": "Katalog produktów",
+  "phonesTitle": "Telefony",
+  "socialsTitle": "Media społecznościowe",
+  "products": {
+    "rod": {
+      "title": "Wędka spinningowa Shimano Catana 2,40 m",
+      "description": "Lekka wędka do jigowania i przynęt spinningowych."
+    },
+    "reel": {
+      "title": "Kołowrotek Daiwa Ninja LT 3000",
+      "description": "Płynna praca i niezawodny hamulec."
+    },
+    "spares": {
+      "title": "Zestaw naprawczy hamulca i szpula",
+      "description": "Oryginalne części zamienne do serwisu kołowrotków."
+    }
+  }
+}

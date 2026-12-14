@@ -1,0 +1,27 @@
+{
+  "shopTitle": "{{name}} Online Store",
+  "shopDescription": "Tackle. Spare parts. Repair",
+  "buy": "Buy",
+  "addedToCart": "Added to cart",
+  "cartEmpty": "Cart is empty",
+  "itemsCount_one": "{{count}} item in cart",
+  "itemsCount_other": "{{count}} items in cart",
+  "priceLabel": "Price: ${{price}}",
+  "catalogTitle": "Products Catalog",
+  "phonesTitle": "Phone numbers",
+  "socialsTitle": "Social media",
+  "products": {
+    "rod": {
+      "title": "Shimano Catana Spinning Rod 2.40 m",
+      "description": "Lightweight rod for jig and lure fishing."
+    },
+    "reel": {
+      "title": "Daiwa Ninja LT 3000 Reel",
+      "description": "Smooth retrieve and reliable drag system."
+    },
+    "spares": {
+      "title": "Drag Repair Kit & Spool",
+      "description": "Original spare parts for reel maintenance."
+    }
+  }
+}
