@@ -44,8 +44,9 @@ export default function App() {
         </div>
 
         <div className="header-center">
-          <h1 className="brand-logo" aria-label="PeterFish">
-            <span className="brand-navy">Peter</span>
+          <h1 className="brand-logo" aria-label="PeterFish" translate="no">
+            <span className="brand-navy">P</span>
+            <span className="brand-black">eter</span>
             <span className="brand-navy">F</span>
             <span className="brand-black">ish</span>
           </h1>

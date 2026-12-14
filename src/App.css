@@ -46,7 +46,7 @@ body {
   gap: 6px;
   padding: 4px;
   border-radius: 8px;
-  background-color: rgba(15, 23, 42, 0.75);
+  /* background-color: rgba(15, 23, 42, 0.75); */
 }
 
 .lang-btn {
@@ -97,8 +97,8 @@ body {
   margin: 12px 0 0;
   padding: 6px 16px;
   border-radius: 20px;
-  background-color: rgba(255, 255, 255, 0.82);
-  color: #0f172a;
+  background-color: rgba(155, 203, 216, 0.82);
+  color: #1d59e3;
   font-size: 1.05rem;
   font-weight: 600;
 }
