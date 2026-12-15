@@ -4,9 +4,11 @@
   "buy": "Купити",
   "addedToCart": "Додано до кошика",
   "cartEmpty": "Кошик порожній",
-  "itemsCount_one": "{{count}} товар у кошику",
-  "itemsCount_few": "{{count}} товари в кошику",
-  "itemsCount_many": "{{count}} товарів у кошику",
+  "itemsCount_one": "товар у кошику",
+  "itemsCount_few": "товари в кошику",
+  "itemsCount_many": "товарів у кошику",
+  "inStockLabel": "В наявності: {{count}} шт.",
+  "outOfStock": "Товар закінчився",
   "priceLabel": "Ціна: {{price}} грн",
   "catalogTitle": "Каталог товарів",
   "phonesTitle": "Телефони",
@@ -24,5 +26,23 @@
       "title": "Ремкомплект фрикціону та шпуля",
       "description": "Оригінальні запчастини для обслуговування котушок."
     }
-  }
+  },
+  "cart": {
+    "drawerTitle": "Ваш кошик",
+    "close": "Закрити кошик",
+    "removeItem": "Видалити товар",
+    "clearCart": "Очистити",
+    "totalLabel": "Разом",
+    "checkoutTitle": "Оформлення замовлення",
+    "nameLabel": "Ім'я",
+    "namePlaceholder": "Введіть ваше ім'я",
+    "phoneLabel": "Телефон",
+    "phonePlaceholder": "+38 (0__) ___-__-__",
+    "submitOrder": "Оформити замовлення",
+    "validationError": "Вкажіть ім'я та коректний номер телефону.",
+    "orderSuccessTitle": "Замовлення прийнято!",
+    "orderSuccessText": "Дякуємо за замовлення в PeterFish. Менеджер зв'яжеться з вами найближчим часом.",
+    "backToCatalog": "Повернутися до каталогу"
+  },
+  "scrollToTop": "До першого товару"
 }

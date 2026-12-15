@@ -1,0 +1,80 @@
+.header {
+  width: 100%;
+  min-height: 280px;
+  padding: 16px 28px 28px;
+  background-color: #5dcfa7;
+  background-image:
+    linear-gradient(rgba(131, 176, 203, 0.16), rgba(255, 255, 255, 0.16)),
+    url("/river-mountains.jpg");
+  background-size: cover;
+  background-position: center 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.langSwitcher {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.langBtn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.langBtn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.langBtn:disabled {
+  background-color: #ffffff;
+  color: #000066;
+  cursor: default;
+}
+
+.headerCenter {
+  text-align: center;
+  margin: auto 0;
+}
+
+.brandLogo {
+  margin: 0;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  line-height: 1.05;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
+}
+
+.brandNavy {
+  color: #000066;
+}
+
+.brandBlack {
+  color: #0a0a0a;
+}
+
+.headerDescription {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background-color: rgba(119, 200, 244, 0.85);
+  color: #0e3faf;
+  font-size: 1.05rem;
+  font-weight: 600;
+}

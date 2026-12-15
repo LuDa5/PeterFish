@@ -4,8 +4,10 @@
   "buy": "Buy",
   "addedToCart": "Added to cart",
   "cartEmpty": "Cart is empty",
-  "itemsCount_one": "{{count}} item in cart",
-  "itemsCount_other": "{{count}} items in cart",
+  "itemsCount_one": "item in cart",
+  "itemsCount_other": "items in cart",
+  "inStockLabel": "In stock: {{count}}",
+  "outOfStock": "Out of stock",
   "priceLabel": "Price: ${{price}}",
   "catalogTitle": "Products Catalog",
   "phonesTitle": "Phone numbers",
@@ -23,5 +25,23 @@
       "title": "Drag Repair Kit & Spool",
       "description": "Original spare parts for reel maintenance."
     }
-  }
+  },
+  "cart": {
+    "drawerTitle": "Your Cart",
+    "close": "Close cart",
+    "removeItem": "Remove item",
+    "clearCart": "Clear",
+    "totalLabel": "Total",
+    "checkoutTitle": "Checkout",
+    "nameLabel": "Name",
+    "namePlaceholder": "Enter your name",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "+48 ___ ___ ___",
+    "submitOrder": "Place Order",
+    "validationError": "Please enter your name and a valid phone number.",
+    "orderSuccessTitle": "Order Received!",
+    "orderSuccessText": "Thank you for your order at PeterFish. A manager will contact you shortly.",
+    "backToCatalog": "Back to Catalog"
+  },
+  "scrollToTop": "Back to first product"
 }

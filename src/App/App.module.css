@@ -1,4 +1,24 @@
-* {
+:global(*) {
+  box-sizing: border-box;
+}
+
+:global(body) {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: #f6f8fa;
+  color: #1f2937;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* * {
   box-sizing: border-box;
 }
 
@@ -16,10 +36,10 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
+} */
 
 /* Хедер */
-.header {
+/* .header {
   width: 100%;
   min-height: 280px;
   padding: 16px 28px 28px;
@@ -38,15 +58,14 @@ body {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-}
+} */
 
 /* Контрастний перемикач мов у правому верхньому куті */
-.lang-switcher {
+/* .lang-switcher {
   display: flex;
   gap: 6px;
   padding: 4px;
   border-radius: 8px;
-  /* background-color: rgba(15, 23, 42, 0.75); */
 }
 
 .lang-btn {
@@ -67,10 +86,10 @@ body {
   background-color: #ffffff;
   color: #000066;
   cursor: default;
-}
+} */
 
 /* Логотип PeterFish по центру */
-.header-center {
+/* .header-center {
   text-align: center;
   margin: auto 0;
 }
@@ -101,10 +120,10 @@ body {
   color: #1d59e3;
   font-size: 1.05rem;
   font-weight: 600;
-}
+} */
 
 /* Мейн */
-.main {
+/* .main {
   flex: 1;
   width: 100%;
   max-width: 1140px;
@@ -160,10 +179,10 @@ body {
 
 .buy-btn:hover {
   background-color: #0369a1;
-}
+} */
 
 /* Футер */
-.footer {
+/* .footer {
   width: 100%;
   background-color: #0f172a;
   color: #f8fafc;
@@ -200,4 +219,4 @@ body {
 .social-links {
   display: flex;
   gap: 16px;
-}
+} */

@@ -4,9 +4,11 @@
   "buy": "Kup",
   "addedToCart": "Dodano do koszyka",
   "cartEmpty": "Koszyk jest pusty",
-  "itemsCount_one": "{{count}} produkt w koszyku",
-  "itemsCount_few": "{{count}} produkty w koszyku",
-  "itemsCount_many": "{{count}} produktów w koszyku",
+  "itemsCount_one": "produkt w koszyku",
+  "itemsCount_few": "produkty w koszyku",
+  "itemsCount_many": "produktów w koszyku",
+  "inStockLabel": "Dostępne: {{count}} szt.",
+  "outOfStock": "Towar się skończył",
   "priceLabel": "Cena: {{price}} zł",
   "catalogTitle": "Katalog produktów",
   "phonesTitle": "Telefony",
@@ -24,5 +26,23 @@
       "title": "Zestaw naprawczy hamulca i szpula",
       "description": "Oryginalne części zamienne do serwisu kołowrotków."
     }
-  }
+  },
+  "cart": {
+    "drawerTitle": "Twój koszyk",
+    "close": "Zamknij koszyk",
+    "removeItem": "Usuń produkt",
+    "clearCart": "Wyczyść",
+    "totalLabel": "Razem",
+    "checkoutTitle": "Składanie zamówienia",
+    "nameLabel": "Imię",
+    "namePlaceholder": "Wpisz swoje imię",
+    "phoneLabel": "Telefon",
+    "phonePlaceholder": "+48 ___ ___ ___",
+    "submitOrder": "Zamów",
+    "validationError": "Podaj imię oraz poprawny numer telefonu.",
+    "orderSuccessTitle": "Zamówienie przyjęte!",
+    "orderSuccessText": "Dziękujemy za zamówienie w PeterFish. Menadżer wkrótce się z Tobą skontaktuje.",
+    "backToCatalog": "Wróć do katalogu"
+  },
+  "scrollToTop": "Do pierwszego produktu"
 }
