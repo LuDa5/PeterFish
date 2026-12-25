@@ -1,6 +1,9 @@
 import { useTranslation } from "react-i18next";
 import css from "./FooterSayt.module.css";
 
+const facebookUrl =
+  import.meta.env.VITE_FACEBOOK_URL || "https://www.facebook.com/";
+
 export default function FooterSayt() {
   const { t } = useTranslation();
 
@@ -10,10 +13,10 @@ export default function FooterSayt() {
         <h3>{t("phonesTitle")}</h3>
         <ul>
           <li>
-            <a href="tel:+380671234567">+38 (067) 123-45-67</a>
+            <a href="tel:+380671234567">+38 (050) 109-21-59</a>
           </li>
           <li>
-            <a href="tel:+380501234567">+38 (050) 123-45-67</a>
+            <a href="tel:+380501234567">+38 (050) 109-21-59</a>
           </li>
         </ul>
       </div>
@@ -24,7 +27,7 @@ export default function FooterSayt() {
           <a href="https://instagram.com" target="_blank" rel="noreferrer">
             Instagram
           </a>
-          <a href="https://facebook.com" target="_blank" rel="noreferrer">
+          <a href={facebookUrl} target="_blank" rel="noopener noreferrer">
             Facebook
           </a>
           <a href="https://t.me" target="_blank" rel="noreferrer">
