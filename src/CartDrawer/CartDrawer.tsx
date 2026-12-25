@@ -1,15 +1,30 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import { useTranslation } from "react-i18next";
-import type { Product } from "../data/products";
+import { formatPriceFromUah, loadCachedRates } from "../utils/currency";
+import {
+  formatPhoneInput,
+  isValidInternationalPhone,
+  isValidNameForLang,
+} from "../utils/checkoutValidation";
 import css from "./CartDrawer.module.css";
+
+export interface CartProduct {
+  id: string;
+  key: string;
+  sku?: string;
+  title: string;
+  price: number;
+  stock: number;
+  image: string;
+}
 
 interface CartDrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  products: Product[];
+  products: CartProduct[];
   cartById: Record<string, number>;
-  onIncrease: (product: Product) => void;
-  onDecrease: (product: Product) => void;
+  onIncrease: (product: CartProduct) => void;
+  onDecrease: (product: CartProduct) => void;
   onRemoveItem: (productId: string) => void;
   onClearCart: () => void;
   onOrderSuccess: () => void;
@@ -26,12 +41,15 @@ export default function CartDrawer({
   onClearCart,
   onOrderSuccess,
 }: CartDrawerProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const activeLang = i18n.resolvedLanguage ?? i18n.language;
 
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [orderConfirmed, setOrderConfirmed] = useState(false);
+
+  const rates = loadCachedRates();
 
   const cartItems = products
     .map((product) => ({
@@ -40,7 +58,7 @@ export default function CartDrawer({
     }))
     .filter((item) => item.quantity > 0);
 
-  const totalSum = cartItems.reduce(
+  const totalSumUah = cartItems.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
     0,
   );
@@ -60,14 +78,16 @@ export default function CartDrawer({
 
   if (!isOpen) return null;
 
-  const handleSubmitOrder = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmitOrder = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const cleanName = customerName.trim();
-    const cleanPhone = customerPhone.trim();
+    if (!isValidNameForLang(customerName, activeLang)) {
+      setFormError(t("cart.invalidName"));
+      return;
+    }
 
-    if (!cleanName || cleanPhone.length < 7) {
-      setFormError(t("cart.validationError"));
+    if (!isValidInternationalPhone(customerPhone)) {
+      setFormError(t("cart.invalidPhone"));
       return;
     }
 
@@ -83,6 +103,12 @@ export default function CartDrawer({
     setFormError(null);
     onClose();
   };
+
+  const phonePlaceholder = activeLang.startsWith("pl")
+    ? "+48 501 234 567"
+    : activeLang.startsWith("en")
+      ? "+1 555 234 5678"
+      : "+380 98 355 74 77";
 
   return (
     <div
@@ -129,20 +155,20 @@ export default function CartDrawer({
             <>
               <ul className={css.itemList}>
                 {cartItems.map(({ product, quantity }) => {
-                  const lineTotal = product.price * quantity;
+                  const lineTotalUah = product.price * quantity;
                   const reachedMaxStock = quantity >= product.stock;
 
                   return (
                     <li key={product.id} className={css.itemCard}>
                       <img
                         src={product.image}
-                        alt={t(`products.${product.key}.title`)}
+                        alt={product.title}
                         className={css.itemImage}
                       />
 
                       <div className={css.itemInfo}>
                         <div className={css.itemTopRow}>
-                          <h3>{t(`products.${product.key}.title`)}</h3>
+                          <h3>{product.title}</h3>
                           <button
                             type="button"
                             className={css.removeBtn}
@@ -155,7 +181,7 @@ export default function CartDrawer({
                         </div>
 
                         <p className={css.itemUnitPrice}>
-                          {t("priceLabel", { price: product.price })}
+                          {formatPriceFromUah(product.price, activeLang, rates)}
                         </p>
 
                         <div className={css.itemBottomRow}>
@@ -181,7 +207,11 @@ export default function CartDrawer({
                           </div>
 
                           <strong className={css.lineTotal}>
-                            {t("priceLabel", { price: lineTotal })}
+                            {formatPriceFromUah(
+                              lineTotalUah,
+                              activeLang,
+                              rates,
+                            )}
                           </strong>
                         </div>
                       </div>
@@ -201,7 +231,9 @@ export default function CartDrawer({
 
                 <div className={css.totalBlock}>
                   <span>{t("cart.totalLabel")}:</span>
-                  <strong>{t("priceLabel", { price: totalSum })}</strong>
+                  <strong>
+                    {formatPriceFromUah(totalSumUah, activeLang, rates)}
+                  </strong>
                 </div>
               </div>
 
@@ -217,7 +249,10 @@ export default function CartDrawer({
                   <input
                     type="text"
                     value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
+                    onChange={(e) => {
+                      setCustomerName(e.target.value);
+                      if (formError) setFormError(null);
+                    }}
                     placeholder={t("cart.namePlaceholder")}
                   />
                 </label>
@@ -226,9 +261,13 @@ export default function CartDrawer({
                   <span>{t("cart.phoneLabel")}</span>
                   <input
                     type="tel"
+                    inputMode="tel"
                     value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder={t("cart.phonePlaceholder")}
+                    onChange={(e) => {
+                      setCustomerPhone(formatPhoneInput(e.target.value));
+                      if (formError) setFormError(null);
+                    }}
+                    placeholder={phonePlaceholder}
                   />
                 </label>
 

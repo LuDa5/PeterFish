@@ -14,6 +14,9 @@
   "phonesTitle": "Телефони",
   "socialsTitle": "Соціальні мережі",
   "products": {
+    "adjustableWashers": { "title": "Регульовані шайби" },
+    "bearings": { "title": "Підшипники" },
+    "frictionWashers": { "title": "Фрикційні шайби" },
     "rod": {
       "title": "Спінінг Shimano Catana 2.40 м",
       "description": "Легке вудилище для джигу та блешень."
@@ -27,6 +30,7 @@
       "description": "Оригінальні запчастини для обслуговування котушок."
     }
   },
+
   "cart": {
     "drawerTitle": "Ваш кошик",
     "close": "Закрити кошик",
@@ -42,7 +46,9 @@
     "validationError": "Вкажіть ім'я та коректний номер телефону.",
     "orderSuccessTitle": "Замовлення прийнято!",
     "orderSuccessText": "Дякуємо за замовлення в PeterFish. Менеджер зв'яжеться з вами найближчим часом.",
-    "backToCatalog": "Повернутися до каталогу"
+    "backToCatalog": "Повернутися до каталогу",
+    "invalidName": "Ім'я має містити щонайменше 2 літери рідною мовою.",
+    "invalidPhone": "Не коректний номер, виправте будь ласка"
   },
   "scrollToTop": "До першого товару"
 }

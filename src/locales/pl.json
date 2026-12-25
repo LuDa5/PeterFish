@@ -14,6 +14,9 @@
   "phonesTitle": "Telefony",
   "socialsTitle": "Media społecznościowe",
   "products": {
+    "adjustableWashers": { "title": "Podkładki regulacyjne" },
+    "bearings": { "title": "Łożyska" },
+    "frictionWashers": { "title": "Podkładki hamulcowe" },
     "rod": {
       "title": "Wędka spinningowa Shimano Catana 2,40 m",
       "description": "Lekka wędka do jigowania i przynęt spinningowych."
@@ -42,7 +45,9 @@
     "validationError": "Podaj imię oraz poprawny numer telefonu.",
     "orderSuccessTitle": "Zamówienie przyjęte!",
     "orderSuccessText": "Dziękujemy za zamówienie w PeterFish. Menadżer wkrótce się z Tobą skontaktuje.",
-    "backToCatalog": "Wróć do katalogu"
+    "backToCatalog": "Wróć do katalogu",
+    "invalidName": "Imię musi zawierać co najmniej 2 znaki w Twoim języku.",
+    "invalidPhone": "Nieprawidłowy numer, popraw go proszę"
   },
   "scrollToTop": "Do pierwszego produktu"
 }

@@ -13,6 +13,9 @@
   "phonesTitle": "Phone numbers",
   "socialsTitle": "Social media",
   "products": {
+    "adjustableWashers": { "title": "Adjustable washers" },
+    "bearings": { "title": "Bearings" },
+    "frictionWashers": { "title": "Friction washers" },
     "rod": {
       "title": "Shimano Catana Spinning Rod 2.40 m",
       "description": "Lightweight rod for jig and lure fishing."
@@ -41,7 +44,9 @@
     "validationError": "Please enter your name and a valid phone number.",
     "orderSuccessTitle": "Order Received!",
     "orderSuccessText": "Thank you for your order at PeterFish. A manager will contact you shortly.",
-    "backToCatalog": "Back to Catalog"
+    "backToCatalog": "Back to Catalog",
+    "invalidName": "Name must be at least 2 characters in your language.",
+    "invalidPhone": "Invalid phone number, please fix it"
   },
   "scrollToTop": "Back to first product"
 }

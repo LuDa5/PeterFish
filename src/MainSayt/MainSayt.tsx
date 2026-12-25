@@ -1,10 +1,28 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PRODUCTS, type Product } from "../data/products";
+import { CATEGORIES, type CatalogItem } from "../data/products";
+import { ITEM_TRANSLATIONS } from "../data/itemTranslations";
 import CartDrawer from "../CartDrawer/CartDrawer";
 import css from "./MainSayt.module.css";
 
+import {
+  fetchNbuRates,
+  formatPriceFromUah,
+  loadCachedRates,
+  type ExchangeRates,
+} from "../utils/currency";
+
+const getItemTitle = (item: CatalogItem, lang: string) => {
+  const shortLang = lang.split("-")[0];
+  if (shortLang === "en") return ITEM_TRANSLATIONS[item.id]?.en ?? item.title;
+  if (shortLang === "pl") return ITEM_TRANSLATIONS[item.id]?.pl ?? item.title;
+  return item.title;
+};
+
 const CART_STORAGE_KEY = "peterfish_cart_v1";
+
+const ALL_ITEMS: CatalogItem[] = CATEGORIES.flatMap((cat) => cat.items);
+const ITEMS_BY_ID = new Map(ALL_ITEMS.map((item) => [item.id, item]));
 
 function loadInitialCart(): Record<string, number> {
   try {
@@ -13,10 +31,10 @@ function loadInitialCart(): Record<string, number> {
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     const sanitized: Record<string, number> = {};
 
-    for (const product of PRODUCTS) {
-      const val = parsed[product.id];
+    for (const item of ALL_ITEMS) {
+      const val = parsed[item.id];
       if (typeof val === "number" && Number.isFinite(val) && val > 0) {
-        sanitized[product.id] = Math.min(Math.floor(val), product.stock);
+        sanitized[item.id] = Math.min(Math.floor(val), item.stock);
       }
     }
 
@@ -27,10 +45,30 @@ function loadInitialCart(): Record<string, number> {
 }
 
 export default function MainSayt() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const [rates, setRates] = useState<ExchangeRates>(loadCachedRates);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchNbuRates()
+      .then((fresh) => {
+        if (!cancelled) setRates(fresh);
+      })
+      .catch(() => {
+        // Залишаємо кеш або запасний курс
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const activeLang = i18n.resolvedLanguage ?? i18n.language;
 
   const [cartById, setCartById] =
     useState<Record<string, number>>(loadInitialCart);
+  const [openCategoryId, setOpenCategoryId] = useState<string | null>(null);
   const [outOfStockMsgId, setOutOfStockMsgId] = useState<string | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -52,34 +90,25 @@ export default function MainSayt() {
     return () => mediaQuery.removeEventListener("change", handleMediaChange);
   }, []);
 
-  // Індекс картки, після проходження якої показуємо стрілочку:
-  // мобільний: 3-тя картка (індекс 2); десктоп: 9-та картка (індекс 8 або остання, якщо < 9)
   const triggerIndex = isMobile
-    ? Math.min(2, PRODUCTS.length - 1)
-    : Math.min(8, PRODUCTS.length - 1);
+    ? Math.min(2, CATEGORIES.length - 1)
+    : Math.min(8, CATEGORIES.length - 1);
 
   useEffect(() => {
     const target = triggerCardRef.current;
-    if (!target || PRODUCTS.length === 0) {
+    if (!target || CATEGORIES.length === 0) {
       setShowScrollTop(false);
       return;
     }
 
     const updateVisibility = () => {
       const rect = target.getBoundingClientRect();
-      // Картку пройдено вниз, коли її нижній край піднявся вище нижнього краю екрана
-      // або коли ми вже прокрутили далі за неї
       setShowScrollTop(rect.bottom < window.innerHeight * 0.85);
     };
 
-    const observer = new IntersectionObserver(
-      () => {
-        updateVisibility();
-      },
-      {
-        threshold: [0, 0.25, 0.5, 0.75, 1],
-      },
-    );
+    const observer = new IntersectionObserver(() => updateVisibility(), {
+      threshold: [0, 0.25, 0.5, 0.75, 1],
+    });
 
     observer.observe(target);
     window.addEventListener("scroll", updateVisibility, { passive: true });
@@ -95,7 +124,7 @@ export default function MainSayt() {
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartById));
     } catch {
-      // Ігноруємо помилки квоти або приватного режиму браузера
+      // Ігноруємо помилки квоти або приватного режиму
     }
   }, [cartById]);
 
@@ -104,40 +133,52 @@ export default function MainSayt() {
     0,
   );
 
-  const handleIncrease = (product: Product) => {
-    const currentInCart = cartById[product.id] ?? 0;
+  const drawerProducts = useMemo(
+    () =>
+      ALL_ITEMS.map((item) => ({
+        id: item.id,
+        key: item.id,
+        sku: item.sku,
+        title: `${item.sku} — ${getItemTitle(item, activeLang)}`,
+        price: item.price,
+        stock: item.stock,
+        image:
+          CATEGORIES.find((c) => c.items.some((i) => i.id === item.id))
+            ?.image ?? "",
+      })),
+    [activeLang],
+  );
 
-    if (currentInCart >= product.stock) {
-      setOutOfStockMsgId(product.id);
+  const handleIncrease = (productOrId: { id: string }) => {
+    const item = ITEMS_BY_ID.get(productOrId.id);
+    if (!item) return;
+
+    const currentInCart = cartById[item.id] ?? 0;
+    if (currentInCart >= item.stock) {
+      setOutOfStockMsgId(item.id);
       return;
     }
 
     setOutOfStockMsgId(null);
     setCartById((prev) => ({
       ...prev,
-      [product.id]: currentInCart + 1,
+      [item.id]: currentInCart + 1,
     }));
   };
 
-  const handleDecrease = (product: Product) => {
-    const currentInCart = cartById[product.id] ?? 0;
-
-    if (currentInCart <= 0) {
-      return;
-    }
+  const handleDecrease = (productOrId: { id: string }) => {
+    const currentInCart = cartById[productOrId.id] ?? 0;
+    if (currentInCart <= 0) return;
 
     setOutOfStockMsgId(null);
     setCartById((prev) => {
       const nextQty = currentInCart - 1;
       if (nextQty <= 0) {
         const updated = { ...prev };
-        delete updated[product.id];
+        delete updated[productOrId.id];
         return updated;
       }
-      return {
-        ...prev,
-        [product.id]: nextQty,
-      };
+      return { ...prev, [productOrId.id]: nextQty };
     });
   };
 
@@ -161,12 +202,15 @@ export default function MainSayt() {
   };
 
   const handleScrollToFirstCard = () => {
-    if (firstCardRef.current) {
-      firstCardRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
+    firstCardRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const toggleCategory = (categoryId: string) => {
+    setOutOfStockMsgId(null);
+    setOpenCategoryId((prev) => (prev === categoryId ? null : categoryId));
   };
 
   const cartText =
@@ -209,77 +253,90 @@ export default function MainSayt() {
       <h2>{t("catalogTitle")}</h2>
 
       <div className={css.productsGrid}>
-        {PRODUCTS.map((product, index) => {
-          const inCart = cartById[product.id] ?? 0;
-          const remainingStock = product.stock - inCart;
-          const isOutOfStock = remainingStock <= 0;
+        {CATEGORIES.map((category, index) => {
+          const isOpen = openCategoryId === category.id;
+          const cardTitle = t(`products.${category.key}.title`, {
+            defaultValue: category.title,
+          });
 
           return (
             <article
-              key={product.id}
+              key={category.id}
               ref={(el) => {
-                if (index === 0) {
-                  firstCardRef.current = el;
-                }
-                if (index === triggerIndex) {
-                  triggerCardRef.current = el;
-                }
+                if (index === 0) firstCardRef.current = el;
+                if (index === triggerIndex) triggerCardRef.current = el;
               }}
-              className={css.productCard}
+              className={`${css.productCard} ${isOpen ? css.productCardOpen : ""}`}
             >
-              <img
-                src={product.image}
-                alt={t(`products.${product.key}.title`)}
-                className={css.productImage}
-              />
+              <button
+                type="button"
+                className={css.cardTrigger}
+                onClick={() => toggleCategory(category.id)}
+                aria-expanded={isOpen}
+              >
+                <img
+                  src={category.image}
+                  alt={cardTitle}
+                  className={css.productImage}
+                />
+                <div className={css.cardTitleRow}>
+                  <h3>{cardTitle}</h3>
+                  <span className={css.chevron} aria-hidden="true">
+                    {isOpen ? "▲" : "▼"}
+                  </span>
+                </div>
+              </button>
 
-              <div className={css.productBody}>
-                <h3>{t(`products.${product.key}.title`)}</h3>
-                <p>{t(`products.${product.key}.description`)}</p>
-                <p className={css.productPrice}>
-                  {t("priceLabel", { price: product.price })}
-                </p>
-              </div>
+              {isOpen && (
+                <ul className={css.itemsList}>
+                  {category.items.map((item) => {
+                    const inCart = cartById[item.id] ?? 0;
+                    const isOutOfStock = inCart >= item.stock;
 
-              <div className={css.actionRow}>
-                <button
-                  type="button"
-                  className={css.stepBtn}
-                  onClick={() => handleDecrease(product)}
-                  disabled={inCart === 0}
-                  aria-label="Decrease quantity"
-                >
-                  −
-                </button>
+                    return (
+                      <li
+                        key={item.id}
+                        className={`${css.itemRow} ${
+                          isOutOfStock ? css.itemRowDisabled : ""
+                        }`}
+                        onClick={() => handleIncrease(item)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            handleIncrease(item);
+                          }
+                        }}
+                      >
+                        <div className={css.itemInfo}>
+                          <span className={css.itemSku}>{item.sku}</span>
+                          <span className={css.itemTitle}>
+                            {getItemTitle(item, activeLang)}
+                          </span>
+                        </div>
 
-                <span className={css.buyDisplay}>
-                  {t("buy")}
-                  {inCart > 0 ? ` (${inCart})` : ""}
-                </span>
+                        <div className={css.itemRight}>
+                          <span className={css.itemPrice}>
+                            {formatPriceFromUah(item.price, activeLang, rates)}
+                          </span>
+                          {inCart > 0 && (
+                            <span className={css.itemInCartBadge}>
+                              +{inCart}
+                            </span>
+                          )}
+                        </div>
 
-                <button
-                  type="button"
-                  className={css.stepBtn}
-                  onClick={() => handleIncrease(product)}
-                  aria-label="Increase quantity"
-                >
-                  +
-                </button>
-              </div>
-
-              {outOfStockMsgId === product.id && (
-                <p className={css.outOfStockMsg} role="alert">
-                  {t("outOfStock")}
-                </p>
+                        {outOfStockMsgId === item.id && (
+                          <span className={css.itemOutOfStock} role="alert">
+                            {t("outOfStock")}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
               )}
-
-              <div className={css.cardFooter}>
-                <span
-                  className={isOutOfStock ? css.stockEmpty : css.stockAvailable}
-                >
-                  {t("inStockLabel", { count: remainingStock })}
-                </span>
-              </div>
             </article>
           );
         })}
@@ -302,10 +359,10 @@ export default function MainSayt() {
       <CartDrawer
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
-        products={PRODUCTS}
+        products={drawerProducts as never}
         cartById={cartById}
-        onIncrease={handleIncrease}
-        onDecrease={handleDecrease}
+        onIncrease={handleIncrease as never}
+        onDecrease={handleDecrease as never}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
         onOrderSuccess={handleOrderSuccess}
