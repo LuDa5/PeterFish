@@ -80,6 +80,7 @@ export default function MainSayt() {
 
   const firstCardRef = useRef<HTMLElement | null>(null);
   const triggerCardRef = useRef<HTMLElement | null>(null);
+  const cardRefs = useRef<Record<string, HTMLElement | null>>({});
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 768px)");
@@ -127,6 +128,35 @@ export default function MainSayt() {
       // Ігноруємо помилки квоти або приватного режиму
     }
   }, [cartById]);
+
+  // Закриття відкритої картки категорії по Escape та кліку поза нею
+  useEffect(() => {
+    if (!openCategoryId || isDrawerOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenCategoryId(null);
+        setOutOfStockMsgId(null);
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const activeCard = cardRefs.current[openCategoryId];
+      const target = event.target as Node | null;
+      if (activeCard && target && !activeCard.contains(target)) {
+        setOpenCategoryId(null);
+        setOutOfStockMsgId(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [openCategoryId, isDrawerOpen]);
 
   const totalCartCount = Object.values(cartById).reduce(
     (sum, qty) => sum + qty,
@@ -263,6 +293,7 @@ export default function MainSayt() {
             <article
               key={category.id}
               ref={(el) => {
+                cardRefs.current[category.id] = el;
                 if (index === 0) firstCardRef.current = el;
                 if (index === triggerIndex) triggerCardRef.current = el;
               }}
@@ -277,6 +308,8 @@ export default function MainSayt() {
                 <img
                   src={category.image}
                   alt={cardTitle}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
                   className={css.productImage}
                 />
                 <div className={css.cardTitleRow}>
@@ -359,10 +392,10 @@ export default function MainSayt() {
       <CartDrawer
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
-        products={drawerProducts as never}
+        products={drawerProducts}
         cartById={cartById}
-        onIncrease={handleIncrease as never}
-        onDecrease={handleDecrease as never}
+        onIncrease={handleIncrease}
+        onDecrease={handleDecrease}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
         onOrderSuccess={handleOrderSuccess}
