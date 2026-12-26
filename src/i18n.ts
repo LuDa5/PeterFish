@@ -2,10 +2,16 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 import uk from "./locales/uk.json";
-import en from "./locales/en.json";
+// import en from "./locales/en.json";
+import ru from "./locales/ru.json";
 import pl from "./locales/pl.json";
 
-export const SUPPORTED_LANGS = ["uk", "en", "pl"] as const;
+export const SUPPORTED_LANGS = [
+  "uk",
+  "ru",
+  // "en",
+  "pl",
+] as const;
 export type SupportedLang = (typeof SUPPORTED_LANGS)[number];
 
 const savedLang =
@@ -20,7 +26,8 @@ const initialLang: SupportedLang = SUPPORTED_LANGS.includes(
 i18n.use(initReactI18next).init({
   resources: {
     uk: { translation: uk },
-    en: { translation: en },
+    ru: { translation: ru },
+    // en: { translation: en },
     pl: { translation: pl },
   },
   lng: initialLang,

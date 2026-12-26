@@ -1,0 +1,53 @@
+{
+  "shopTitle": "Интернет-магазин «{{name}}»",
+  "shopDescription": "Снасти. Запчасти. Ремонт",
+  "buy": "Купить",
+  "addedToCart": "Добавлено в корзину",
+  "cartEmpty": "Корзина пуста",
+  "itemsCount_one": "товар в корзине",
+  "itemsCount_few": "товара в корзине",
+  "itemsCount_many": "товаров в корзине",
+  "inStockLabel": "В наличии: {{count}} шт.",
+  "outOfStock": "Товар закончился",
+  "priceLabel": "Цена: {{price}} грн",
+  "catalogTitle": "Каталог товаров",
+  "phonesTitle": "Телефоны",
+  "socialsTitle": "Социальные сети",
+  "products": {
+    "adjustableWashers": { "title": "Регулировочные шайбы" },
+    "bearings": { "title": "Подшипники" },
+    "frictionWashers": { "title": "Фрикционные шайбы" },
+    "rod": {
+      "title": "Спиннинг Shimano Catana 2.40 м",
+      "description": "Лёгкое удилище для джига и блёсен."
+    },
+    "reel": {
+      "title": "Катушка Daiwa Ninja LT 3000",
+      "description": "Плавный ход и надёжный фрикцион."
+    },
+    "spares": {
+      "title": "Ремкомплект фрикциона и шпуля",
+      "description": "Оригинальные запчасти для обслуживания катушек."
+    }
+  },
+  "cart": {
+    "drawerTitle": "Ваша корзина",
+    "close": "Закрыть корзину",
+    "removeItem": "Удалить товар",
+    "clearCart": "Очистить",
+    "totalLabel": "Итого",
+    "checkoutTitle": "Оформление заказа",
+    "nameLabel": "Имя",
+    "namePlaceholder": "Введите ваше имя",
+    "phoneLabel": "Телефон",
+    "phonePlaceholder": "+38 (0__) ___-__-__",
+    "submitOrder": "Оформить заказ",
+    "validationError": "Укажите имя и корректный номер телефона.",
+    "orderSuccessTitle": "Заказ принят!",
+    "orderSuccessText": "Спасибо за заказ в PeterFish. Менеджер свяжется с вами в ближайшее время.",
+    "backToCatalog": "Вернуться в каталог",
+    "invalidName": "Имя должно содержать не менее 2 букв на родном языке.",
+    "invalidPhone": "Некорректный номер, исправьте, пожалуйста"
+  },
+  "scrollToTop": "К первому товару"
+}
