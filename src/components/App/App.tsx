@@ -53,6 +53,7 @@ export default function App() {
         onOpenDrawer={() => setIsDrawerOpen(true)}
         onIncrease={cart.increaseItem}
         onClearOutOfStockMsg={cart.clearOutOfStockMsg}
+        onDecrease={cart.decreaseItem}
       />
 
       <FooterSayt />

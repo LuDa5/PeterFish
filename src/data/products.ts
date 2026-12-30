@@ -2,8 +2,10 @@ export interface CatalogItem {
   id: string;
   sku: string;
   title: string;
-  price: number;
+  price: number; // базова ціна в UAH
   stock: number;
+  image?: string; // опційне фото конкретної позиції (фолбек — фото категорії)
+  description?: string; // опційний опис позиції
 }
 
 export interface ProductCategory {
@@ -11,6 +13,7 @@ export interface ProductCategory {
   key: string;
   title: string;
   image: string;
+  description?: string;
   items: CatalogItem[];
 }
 
@@ -653,7 +656,7 @@ export const BEARINGS_ITEMS: CatalogItem[] = [
   },
 ];
 
-const TEMP_IMAGE = "/neil-smith.jpg";
+const TEMP_IMAGE = "/istock.jpg";
 
 export const CATEGORIES: ProductCategory[] = [
   {
