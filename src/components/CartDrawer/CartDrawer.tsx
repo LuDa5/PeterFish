@@ -1,11 +1,11 @@
 import { useEffect, useState, type SyntheticEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { formatPriceFromUah, loadCachedRates } from "../utils/currency";
+import { formatPriceFromUah, loadCachedRates } from "../../utils/currency";
 import {
   formatPhoneInput,
   isValidInternationalPhone,
   isValidNameForLang,
-} from "../utils/checkoutValidation";
+} from "../../utils/checkoutValidation";
 import css from "./CartDrawer.module.css";
 
 export interface CartProduct {
@@ -104,11 +104,15 @@ export default function CartDrawer({
     onClose();
   };
 
+  const PHONE_PLACEHOLDERS = {
+    pl: "+48 501 234 567",
+    // en: "+1 555 234 5678",
+    default: "+380 98 355 74 77",
+  } as const;
+
   const phonePlaceholder = activeLang.startsWith("pl")
-    ? "+48 501 234 567"
-    : activeLang.startsWith("en")
-      ? "+1 555 234 5678"
-      : "+380 98 355 74 77";
+    ? PHONE_PLACEHOLDERS.pl
+    : PHONE_PLACEHOLDERS.default;
 
   return (
     <div

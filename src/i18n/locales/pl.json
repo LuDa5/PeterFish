@@ -1,0 +1,84 @@
+{
+  "shopTitle": "Sklep internetowy „{{name}}”",
+  "shopDescription": "Sprzęt wędkarski. Części zamienne. Serwis",
+  "buy": "Kup",
+  "addedToCart": "Dodano do koszyka",
+  "cartEmpty": "Koszyk jest pusty",
+  "itemsCount_one": "produkt w koszyku",
+  "itemsCount_few": "produkty w koszyku",
+  "itemsCount_many": "produktów w koszyku",
+  "inStockLabel": "Dostępne: {{count}} szt.",
+  "outOfStock": "Towar się skończył",
+  "priceLabel": "Cena: {{price}} zł",
+  "catalogTitle": "Katalog produktów",
+  "phonesTitle": "Telefony",
+  "socialsTitle": "Media społecznościowe",
+  "products": {
+    "adjustableWashers": { "title": "Podkładki regulacyjne" },
+    "bearings": { "title": "Łożyska" },
+    "frictionWashers": { "title": "Podkładki hamulcowe" },
+    "rod": {
+      "title": "Wędka spinningowa Shimano Catana 2,40 m",
+      "description": "Lekka wędka do jigowania i przynęt spinningowych."
+    },
+    "reel": {
+      "title": "Kołowrotek Daiwa Ninja LT 3000",
+      "description": "Płynna praca i niezawodny hamulec."
+    },
+    "spares": {
+      "title": "Zestaw naprawczy hamulca i szpula",
+      "description": "Oryginalne części zamienne do serwisu kołowrotków."
+    }
+  },
+  "cart": {
+    "drawerTitle": "Twój koszyk",
+    "close": "Zamknij koszyk",
+    "removeItem": "Usuń produkt",
+    "clearCart": "Wyczyść",
+    "totalLabel": "Razem",
+    "checkoutTitle": "Składanie zamówienia",
+    "nameLabel": "Imię",
+    "namePlaceholder": "Wpisz swoje imię",
+    "phoneLabel": "Telefon",
+    "phonePlaceholder": "+48 ___ ___ ___",
+    "submitOrder": "Zamów",
+    "validationError": "Podaj imię oraz poprawny numer telefonu.",
+    "orderSuccessTitle": "Zamówienie przyjęte!",
+    "orderSuccessText": "Dziękujemy za zamówienie w PeterFish. Menadżer wkrótce się z Tobą skontaktuje.",
+    "backToCatalog": "Wróć do katalogu",
+    "invalidName": "Imię musi zawierać co najmniej 2 znaki w Twoim języku.",
+    "invalidPhone": "Nieprawidłowy numer, popraw go proszę"
+  },
+  "nav": {
+    "promotions": "Promocje",
+    "reviews": "Recenzje i testy",
+    "delivery": "Dostawa",
+    "toHome": "Na stronę główną"
+  },
+  "deliveryPage": {
+    "title": "Dostawa",
+    "subtitle": "Dostawa towarów na terenie Ukrainy i całego świata",
+    "disclaimer": "z wyłączeniem krajów sponsorujących terroryzm. Każdego dnia staramy się, aby warunki dostawy były jeszcze wygodniejsze dla naszych klientów!",
+    "updateNotice": "Uwaga! Informacja zaktualizowana 1 września 2025 roku.",
+    "polandLocation": "Warsztat oraz wszystkie towary znajdują się obecnie w Polsce.",
+    "assortmentNote": "Z całego ogromnego asortymentu naszego sklepu pozostawiliśmy wyłącznie części zamienne do kołowrotków. Na wrzesień 2025 roku dostępne są szczytówki (quivertipy), wklejki oraz przelotki do spinningów.",
+    "polandShipping": "Wysyłka towarów na terenie Polski zazwyczaj, o ile nie ustalono inaczej, realizowana jest w ciągu 3 dni roboczych.",
+    "ukraineShipping": "Wysyłka towarów na Ukrainę z terytorium Ukrainy odbywa się zazwyczaj raz w miesiącu. Możliwa jest wysyłka przez Nova Post z Polski — wtedy paczka dociera do zamawiającego już po 7 dniach.",
+    "novaPoshtaNote": "Obecnie 99% zamówień na terenie Ukrainy wysyłamy za pośrednictwem Nowej Poczty.",
+    "worldwideTitle": "Dostawa na cały świat",
+    "worldwideShipping": "Wszystkie zamówienia poza granice Ukrainy wysyłamy Pocztą Polską lub kurierem DPD. Koszt usług pocztowych zależy w dużej mierze od wagi paczki. O ceny przesyłek prosimy pytać bezpośrednio u nas.",
+    "paymentAndTime": "Płatność za zamówienia z zagranicy przyjmujemy wyłącznie z góry (choć obecnie analizujemy możliwość płatności przez PayPal z blokadą środków). Czas dostawy do krajów sąsiadujących z Ukrainą wynosi około 10–14 dni.",
+    "requiredInfoTitle": "Składając zamówienie na Ukrainę lub za granicę, należy podać nam:",
+    "requiredInfo": [
+      "swoje imię i nazwisko,",
+      "kontaktowy telefon komórkowy,",
+      "adres oddziału/magazynu, z którego chcą Państwo odebrać towar."
+    ],
+    "trackingNote": "Po nadaniu przesyłki przekażemy Państwu unikalny numer listu przewozowego, po podaniu którego będzie można odebrać zamówienie w oddziale firmy transportowej w swoim mieście.",
+    "smsNote": "Nowa Poczta po dostarczeniu przesyłki do oddziału w Państwa mieście wyśle wiadomość SMS.",
+    "fragileNote": "Delikatne towary (np. wędki spinningowe) pakowane są w sztywny karton lub tubę i oznaczane specjalną naklejką ostrzegawczą.",
+    "calculatorNote": "Na stronach firm transportowych dostępne są specjalne kalkulatory do obliczenia kosztów dostawy.",
+    "payerNote": "Koszt dostawy (z wyjątkiem indywidualnie ustalonych przypadków dla dużych zamówień lub stałych klientów) pokrywa zamawiający, czyli Państwo."
+  },
+  "scrollToTop": "Do pierwszego produktu"
+}

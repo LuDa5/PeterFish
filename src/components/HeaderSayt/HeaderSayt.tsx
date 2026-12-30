@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { SUPPORTED_LANGS, type SupportedLang } from "../i18n";
+import { SUPPORTED_LANGS, type SupportedLang } from "../../i18n";
 import css from "./HeaderSayt.module.css";
 
 export default function HeaderSayt() {
@@ -22,16 +22,15 @@ export default function HeaderSayt() {
             //   {lang === "uk" ? "UA" : lang.toUpperCase()}
             // </button>
 
-<button
-  key={lang}
-  type="button"
-  className={`${css.langBtn} ${activeLang === lang ? css.langBtnActive : ""}`}
-  onClick={() => i18n.changeLanguage(lang)}
-  disabled={activeLang === lang}
->
-  {lang === "uk" ? "UA" : lang.toUpperCase()}
-</button>
-
+            <button
+              key={lang}
+              type="button"
+              className={`${css.langBtn} ${activeLang === lang ? css.langBtnActive : ""}`}
+              onClick={() => i18n.changeLanguage(lang)}
+              disabled={activeLang === lang}
+            >
+              {lang === "uk" ? "UA" : lang.toUpperCase()}
+            </button>
           ))}
         </div>
       </div>
