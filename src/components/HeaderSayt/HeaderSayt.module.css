@@ -5,9 +5,9 @@
   background-color: #5dcfa7;
   background-image:
     linear-gradient(rgba(131, 176, 203, 0.16), rgba(255, 255, 255, 0.16)),
-    url("/river-mountains.jpg");
+    url("\leo.jpg");
   background-size: cover;
-  background-position: center 60%;
+  background-position: center 50%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

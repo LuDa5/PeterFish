@@ -52,6 +52,9 @@ export default function ProductDetails({
       }),
     });
 
+  const isTrulyOutOfStock = item.stock <= 0;
+  const isMaxInCart = item.stock > 0 && (outOfStock || quantity >= item.stock);
+
   return (
     <section
       ref={sectionRef}
@@ -103,7 +106,7 @@ export default function ProductDetails({
                 type="button"
                 className={css.qtyBtn}
                 onClick={onIncrease}
-                disabled={outOfStock}
+                disabled={outOfStock || quantity >= item.stock}
                 aria-label={t("buy")}
               >
                 +
@@ -115,18 +118,24 @@ export default function ProductDetails({
                 type="button"
                 className={css.buyBtn}
                 onClick={onIncrease}
-                disabled={outOfStock}
+                disabled={isTrulyOutOfStock || outOfStock}
               >
                 {t("buy")}
               </button>
             )}
           </div>
 
-          {outOfStock && (
+          {isTrulyOutOfStock ? (
             <p className={css.outOfStockMsg} role="alert">
               {t("outOfStock")}
             </p>
-          )}
+          ) : isMaxInCart ? (
+            <p className={css.outOfStockMsg} role="status">
+              {t("allInCart", {
+                defaultValue: "Wszystkie dostępne sztuki są już w koszyku",
+              })}
+            </p>
+          ) : null}
 
           <div className={css.actions}>
             <button
