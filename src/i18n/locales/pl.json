@@ -80,5 +80,8 @@
     "calculatorNote": "Na stronach firm transportowych dostępne są specjalne kalkulatory do obliczenia kosztów dostawy.",
     "payerNote": "Koszt dostawy (z wyjątkiem indywidualnie ustalonych przypadków dla dużych zamówień lub stałych klientów) pokrywa zamawiający, czyli Państwo."
   },
-  "scrollToTop": "Do pierwszego produktu"
+  "scrollToTop": "Do pierwszego produktu",
+  "searchPlaceholder": "Szukaj według nazwy lub rozmiaru...",
+  "searchEmpty": "Nic nie znaleziono",
+  "clearSearch": "Wyczyść wyszukiwanie"
 }

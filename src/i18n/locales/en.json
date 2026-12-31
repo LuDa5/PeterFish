@@ -48,5 +48,8 @@
     "invalidName": "Name must be at least 2 characters in your language.",
     "invalidPhone": "Invalid phone number, please fix it"
   },
-  "scrollToTop": "Back to first product"
+  "scrollToTop": "Back to first product",
+  "searchPlaceholder": "Search by name or size...",
+  "searchEmpty": "Nothing found",
+  "clearSearch": "Clear search"
 }
