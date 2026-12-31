@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   CATEGORIES,
@@ -8,7 +8,7 @@ import {
 import { ITEM_TRANSLATIONS } from "../../data/itemTranslations";
 import DeliveryInfo from "../DeliveryInfo/DeliveryInfo";
 import ProductDetails from "../ProductDetails/ProductDetails";
-import { buildSearchIndex, searchCatalog } from "../../utils/catalogSearch";
+import SearchBox from "../SearchBox/SearchBox";
 import css from "./MainSayt.module.css";
 import { getCategoryImage, getItemImage } from "../../data/productImages";
 
@@ -78,8 +78,6 @@ export default function MainSayt({
 
   const [activeView, setActiveView] = useState<ActiveSection>("catalog");
   const [openCategoryId, setOpenCategoryId] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const [isPastTrigger, setIsPastTrigger] = useState(false);
   const showScrollTop =
@@ -94,15 +92,7 @@ export default function MainSayt({
   const firstCardRef = useRef<HTMLElement | null>(null);
   const triggerCardRef = useRef<HTMLElement | null>(null);
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
-
   const sectionRef = useRef<HTMLElement | null>(null);
-  const searchBoxRef = useRef<HTMLDivElement | null>(null);
-
-  const searchIndex = useMemo(() => buildSearchIndex(), []);
-  const searchResults = useMemo(
-    () => searchCatalog(searchQuery, searchIndex, activeLang),
-    [searchQuery, searchIndex, activeLang],
-  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 768px)");
@@ -146,16 +136,13 @@ export default function MainSayt({
     const isOverlayOpen =
       activeView !== "catalog" ||
       selectedProduct !== null ||
-      openCategoryId !== null ||
-      isSearchOpen;
+      openCategoryId !== null;
 
     if (!isOverlayOpen || isDrawerOpen) return;
 
     const closeTopOverlay = () => {
       onClearOutOfStockMsg();
-      if (isSearchOpen) {
-        setIsSearchOpen(false);
-      } else if (selectedProduct) {
+      if (selectedProduct) {
         setSelectedProduct(null);
       } else if (activeView !== "catalog") {
         setActiveView("catalog");
@@ -174,16 +161,6 @@ export default function MainSayt({
       const target = event.target as HTMLElement | null;
       if (!target) return;
 
-      // Клік всередині пошукового блоку не закриває дропдаун
-      if (searchBoxRef.current?.contains(target)) {
-        return;
-      }
-
-      if (isSearchOpen) {
-        setIsSearchOpen(false);
-      }
-
-      // Не закриваємо розділи/картки при кліку на навігацію, кошик або кнопки
       if (
         target.closest("nav") ||
         target.closest("header") ||
@@ -228,7 +205,6 @@ export default function MainSayt({
     activeView,
     selectedProduct,
     openCategoryId,
-    isSearchOpen,
     isDrawerOpen,
     onClearOutOfStockMsg,
   ]);
@@ -244,14 +220,12 @@ export default function MainSayt({
     onClearOutOfStockMsg();
     setOpenCategoryId(null);
     setSelectedProduct(null);
-    setIsSearchOpen(false);
     setActiveView(section);
   };
 
   const handleGoHome = () => {
     onClearOutOfStockMsg();
     setSelectedProduct(null);
-    setIsSearchOpen(false);
     setActiveView("catalog");
   };
 
@@ -296,86 +270,17 @@ export default function MainSayt({
           <span className={css.cartLabel}>{cartText}</span>
         </button>
 
-        <div ref={searchBoxRef} className={css.searchBox}>
-          <input
-            type="search"
-            value={searchQuery}
-            onFocus={() => setIsSearchOpen(true)}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setIsSearchOpen(true);
-            }}
-            placeholder={t("searchPlaceholder", {
-              defaultValue: "Пошук за назвою або розміром...",
-            })}
-            className={css.searchInput}
-            aria-label={t("searchPlaceholder", {
-              defaultValue: "Пошук за назвою або розміром",
-            })}
-          />
-
-          {searchQuery && (
-            <button
-              type="button"
-              className={css.searchClearBtn}
-              onClick={() => {
-                setSearchQuery("");
-                setIsSearchOpen(false);
-              }}
-              aria-label={t("clearSearch", { defaultValue: "Очистити пошук" })}
-            >
-              ×
-            </button>
-          )}
-
-          {isSearchOpen && searchQuery.trim().length > 0 && (
-            <ul className={css.searchResults} role="listbox">
-              {searchResults.length === 0 ? (
-                <li className={css.searchEmpty}>
-                  {t("searchEmpty", { defaultValue: "Нічого не знайдено" })}
-                </li>
-              ) : (
-                searchResults.map(({ category, item }) => {
-                  const itemTitle = getItemTitle(item, activeLang);
-                  const categoryTitle = t(`products.${category.key}.title`, {
-                    defaultValue: category.title,
-                  });
-
-                  return (
-                    <li
-                      key={`${category.id}-${item.id}`}
-                      className={css.searchResultItem}
-                      onClick={() => {
-                        setActiveView("catalog");
-                        setOpenCategoryId(category.id);
-                        setSelectedProduct({ item, category });
-                        setIsSearchOpen(false);
-                      }}
-                    >
-                      <img
-                        src={getItemImage(item, category)}
-                        alt={itemTitle}
-                        className={css.itemThumb}
-                        loading="lazy"
-                        decoding="async"
-                      />
-
-                      <div className={css.itemInfo}>
-                        <span className={css.itemTitle}>{itemTitle}</span>
-                        <span className={css.searchCategoryTag}>
-                          {categoryTitle}
-                        </span>
-                      </div>
-                      <span className={css.itemPrice}>
-                        {formatPriceFromUah(item.price, activeLang, rates)}
-                      </span>
-                    </li>
-                  );
-                })
-              )}
-            </ul>
-          )}
-        </div>
+        <SearchBox
+          activeLang={activeLang}
+          rates={rates}
+          isDisabled={isDrawerOpen}
+          onSelectProduct={({ item, category }) => {
+            onClearOutOfStockMsg();
+            setActiveView("catalog");
+            setOpenCategoryId(category.id);
+            setSelectedProduct({ item, category });
+          }}
+        />
 
         <nav className={css.topNav} aria-label="Site navigation">
           <button

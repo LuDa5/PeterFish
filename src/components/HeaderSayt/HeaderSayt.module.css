@@ -40,7 +40,8 @@
   background-color: rgba(255, 255, 255, 0.2);
 }
 
-.langBtn:disabled {
+.langBtn:disabled,
+.langBtnActive {
   background-color: #ffffff;
   color: #000066;
   cursor: default;
